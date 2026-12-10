@@ -38,7 +38,22 @@
                 <p>Observe our state of the art Tractors that make exploring our fields a breeze.</p>
                 <a href="{% url 'galerie' %}" class="btn">See More!</a>
             </div>
+        </section>
 
+        <section class="reviews-section">
+            <h2>Reviews</h2>
+            <ul>
+                {% for review in reviews %}
+                <li>
+                    <p><strong>{{ review.email }}</strong> ({{ review.date }})</p>
+                    <p>Rating: {{ review.rating }}</p>
+                    <p>{{ review.comment }}</p>
+                    <a href="{% url 'update_review' review.id %}">Update</a>
+                    <a href="{% url 'delete_review' review.id %}">Delete</a>
+                </li>
+                {% endfor %}
+            </ul>
+            <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
         </section>
     </main>
 

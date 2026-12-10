@@ -128,3 +128,34 @@ footer a:hover {
         gap: 10px;
     }
 }
+
+.reviews-section {
+    background-color: white;
+    color: black;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.reviews-section h2 {
+    color: green;
+    margin-bottom: 15px;
+}
+
+.reviews-section ul {
+    list-style: none;
+    margin-bottom: 15px;
+}
+
+.reviews-section li {
+    padding: 10px 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.reviews-section li a {
+    color: red;
+    margin-right: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
