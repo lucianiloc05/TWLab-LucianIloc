@@ -7,6 +7,7 @@
     <title>Home - Apple Community</title>
     <link rel="stylesheet" type="text/css" href="{% static 'CSS/home_style.css' %}">
     <link rel="stylesheet" type="text/css" href="{% static 'CSS/cursor.css' %}">
+     <link rel="stylesheet" type="text/css" href="{% static 'CSS/posts_style.css' %}">
 </head>
 <body>
     <header>
@@ -38,6 +39,21 @@
                 <p>Observe our state of the art Tractors that make exploring our fields a breeze.</p>
                 <a href="{% url 'galerie' %}" class="btn">See More!</a>
             </div>
+        </section>
+
+        <section class="posts-section">
+            <h2>Orchard News & Apple Posts</h2>
+            {% block content %}
+                {% for post in posts %}
+                    <article class="post-card">
+                        <h3 class="post-title">{{ post.title }}</h3>
+                        <p class="post-date">Posted on {{ post.post_date }}</p>
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="img-small">
+                        <p>{{ post.paragraph }}</p>
+                        <a href="{% url 'post_detail' post.id %}" class="btn">Read Details</a>
+                    </article>
+                {% endfor %}
+            {% endblock %}
         </section>
 
         <section class="reviews-section">

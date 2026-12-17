@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }} - Red Apple Community</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'CSS/post_detail_style.css' %}">
+    <link rel="stylesheet" type="text/css" href="{% static 'CSS/cursor.css' %}">
+</head>
+<body>
+    <main class="post-detail-container">
+        <h1>{{ post.title }}</h1>
+        <p class="post-date">Posted on {{ post.post_date }}</p>
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="post-detail-img">
+        <p class="post-summary">{{ post.paragraph }}</p>
+
+        <!-- Only show additional details for the post details page -->
+        <p class="post-more-details">{{ post.more_details_for_the_dedicated_page }}</p>
+
+        <a href="{% url 'home' %}" class="btn">Back to Orchard Home</a>
+    </main>
+    <script src="{% static 'JS/cursor.js' %}"></script>
+</body>
+</html>
